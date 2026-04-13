@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>生成图标</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 { font-size: 20px; margin-bottom: 20px; }
+    canvas { border: 1px solid #ddd; margin: 10px; }
+    button {
+      padding: 10px 20px;
+      background: #FF6B35;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 5px;
+    }
+    button:hover { background: #e55a2b; }
+    .preview { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .tips { margin-top: 20px; padding: 15px; background: #fff3e0; border-radius: 4px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🛒 生成抢购助手图标</h1>
+    <p>点击下方按钮生成并下载PNG图标文件</p>
+
+    <div class="preview">
+      <div>
+        <canvas id="canvas16" width="16" height="16"></canvas>
+        <p style="text-align:center;font-size:12px;">16x16</p>
+      </div>
+      <div>
+        <canvas id="canvas48" width="48" height="48"></canvas>
+        <p style="text-align:center;font-size:12px;">48x48</p>
+      </div>
+      <div>
+        <canvas id="canvas128" width="128" height="128"></canvas>
+        <p style="text-align:center;font-size:12px;">128x128</p>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <button onclick="downloadIcon(16)">下载 icon16.png</button>
+      <button onclick="downloadIcon(48)">下载 icon48.png</button>
+      <button onclick="downloadIcon(128)">下载 icon128.png</button>
+      <button onclick="downloadAll()">下载全部</button>
+    </div>
+
+    <div class="tips">
+      <strong>使用说明:</strong><br>
+      1. 点击上方按钮下载图标文件<br>
+      2. 将下载的PNG文件放入 icons 文件夹<br>
+      3. 刷新Chrome扩展即可
+    </div>
+  </div>
+
+  <script>
+    function drawIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+      const scale = size / 128;
+
+      // 清空画布
+      ctx.clearRect(0, 0, size, size);
+
+      // 绘制渐变圆形背景
+      const gradient = ctx.createLinearGradient(0, 0, size, size);
+      gradient.addColorStop(0, '#FF6B35');
+      gradient.addColorStop(1, '#FF8E53');
+
+      ctx.beginPath();
+      ctx.arc(size/2, size/2, size/2 - 2*scale, 0, Math.PI * 2);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+
+      // 绘制购物车
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = 4 * scale;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // 购物车主框架
+      ctx.beginPath();
+      ctx.moveTo(20*scale, 28*scale);
+      ctx.lineTo(32*scale, 28*scale);
+      ctx.lineTo(40*scale, 68*scale);
+      ctx.lineTo(88*scale, 68*scale);
+      ctx.lineTo(96*scale, 36*scale);
+      ctx.lineTo(44*scale, 36*scale);
+      ctx.stroke();
+
+      // 购物车轮子
+      ctx.fillStyle = 'white';
+      ctx.beginPath();
+      ctx.arc(48*scale, 84*scale, 7*scale, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(78*scale, 84*scale, 7*scale, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 闪电标志
+      ctx.fillStyle = '#FFD700';
+      ctx.beginPath();
+      ctx.moveTo(70*scale, 14*scale);
+      ctx.lineTo(58*scale, 38*scale);
+      ctx.lineTo(70*scale, 38*scale);
+      ctx.lineTo(62*scale, 58*scale);
+      ctx.lineTo(82*scale, 32*scale);
+      ctx.lineTo(70*scale, 32*scale);
+      ctx.lineTo(78*scale, 14*scale);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // 绘制所有尺寸
+    drawIcon(document.getElementById('canvas16'), 16);
+    drawIcon(document.getElementById('canvas48'), 48);
+    drawIcon(document.getElementById('canvas128'), 128);
+
+    function downloadIcon(size) {
+      const canvas = document.getElementById('canvas' + size);
+      const link = document.createElement('a');
+      link.download = 'icon' + size + '.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    function downloadAll() {
+      downloadIcon(16);
+      setTimeout(() => downloadIcon(48), 100);
+      setTimeout(() => downloadIcon(128), 200);
+    }
+  </script>
+</body>
+</html>

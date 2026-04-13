@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "阿里云抢购助手",
+  "version": "1.0.0",
+  "description": "监控阿里云商品状态并在可购买时提醒",
+  "permissions": [
+    "notifications",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://common-buy.aliyun.com/*",
+    "https://*.aliyun.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "阿里云抢购助手"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://common-buy.aliyun.com/*", "https://*.aliyun.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
